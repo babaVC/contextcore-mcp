@@ -78,6 +78,22 @@ above — same gateway, no local bridge process.
 
 **Stdio-only clients** — `npx contextcore-mcp@0.1.0` with a PAT from ContextCore **Account → Integrations → Advanced**.
 
+## Agent pack — Butler and Housekeeper
+
+ContextCore runs no model for you. Two subagents in your own harness do the work:
+
+- **contextcore-housekeeper** — answers the question queue, distills answers, refines pieces, reviews the stale sections you own. Commands: `/contextcore-queue`, `/contextcore-review`.
+- **contextcore-butler** — checks commits against the Core, opens conflicts and closes the ones the code has settled. Command: `/contextcore-drift`.
+
+| Harness | Agents | Commands | Routines |
+|---------|--------|----------|----------|
+| **Claude Code** | `agents/` (plugin) | `commands/` (plugin) | [ROUTINES.md](./ROUTINES.md#claude-code) |
+| **Cursor** | `agents/` (plugin) | `commands/` (plugin) | [ROUTINES.md](./ROUTINES.md#cursor) |
+| **Codex** | `codex/agents/*.toml` | `codex/skills/` | `codex/contextcore-routines.yml` — see [codex/README.md](./codex/README.md) |
+| **Other** | paste `agents/*.md` | — | cron lines in [ROUTINES.md](./ROUTINES.md#any-other-harness) |
+
+Generated from `src/constants/mcpAgentPack.js` in context-os by `npm run sync:cursor-plugin`; don't edit them here.
+
 ## Same gateway for everyone
 
 All paths hit **`https://cloud.contextcore.md/mcp`** (or your on-prem URL). Federation, review gates, and OAuth are server-side.

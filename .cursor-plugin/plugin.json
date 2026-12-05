@@ -44,5 +44,6 @@
       }
     }
   },
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./mcp.json",
+  "agents": "agents"
 }

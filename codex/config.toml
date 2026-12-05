@@ -1,0 +1,8 @@
+# ContextCore MCP for Codex. Add to ~/.codex/config.toml (or .codex/config.toml
+# in a trusted project), then sign in once: codex mcp login contextcore
+[mcp_servers.contextcore]
+url = "https://cloud.contextcore.md/mcp"
+
+# Headless runs (CI, cron) cannot open a browser. Use a write-scoped ContextCore
+# personal access token instead of the login, from an environment variable:
+# bearer_token_env_var = "CONTEXTCORE_TOKEN"
