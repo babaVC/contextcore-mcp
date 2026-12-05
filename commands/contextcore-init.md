@@ -7,8 +7,8 @@ description: "Connect to ContextCore over MCP and run Initialize (connect → or
 
 # Initialize ContextCore
 
-Run the **Initialize ContextCore** procedure from the ContextCore playbook (`read_skill` slug `contextcore`).
+1. Call `list_projects`. That is Phase 1 of the procedure, and every read needs a `project_id` — `read_skill` included.
+2. Read the procedure: `read_skill` with that `project_id` and `skill_id: "contextcore"`.
+3. Follow phases 1–4 in order: Connect → Orient → Bootstrap → Handoff. Do not invent a separate setup flow.
 
-If ContextCore MCP is not connected, tell the user to add the server and complete browser login first, then run this again.
-
-Follow phases 1–4 in order: Connect → Orient → Bootstrap → Handoff. Do not invent a separate setup flow.
+If `list_projects` returns an auth error, ContextCore MCP is not connected: tell the user to add the server and complete browser login, then run this again.
